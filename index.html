@@ -184,7 +184,7 @@ body{min-height:100vh;background:
 
     <div class="card">
       <div class="eyebrow">Invitación especial</div>
-      <div class="recipient">Esta invitación es para:<strong>Ti</strong></div>
+      <div class="recipient">Esta invitación es para:<strong id="recipientName">Ti</strong></div>
       <h1>Te invito a celebrar mi grado</h1>
       <div class="rule"></div>
       <div class="grad-name">Heberth F. Martínez Velásquez</div>
@@ -226,7 +226,27 @@ body{min-height:100vh;background:
 </div>
 <script>
 (() => {
+  const recipients = {
+    heberth: 'Heberth',
+    alejandra: 'Alejandra',
+    andrea: 'Andrea',
+    elsa: 'Elsa',
+    mario: 'Mario',
+    fabian: 'Fabian',
+    grisman: 'Grisman',
+    diana: 'Diana',
+    daniela: 'Daniela',
+    'leonardo-esposa': 'Leonardo y esposa',
+    andres: 'Andrés',
+    'bryan-carolina': 'Bryan y Carolina',
+    jhossan: 'Jhossan',
+    ernesto: 'Ernesto'
+  };
+  const recipientKey = new URLSearchParams(window.location.search).get('invitado');
+  const recipientName = recipients[recipientKey] || 'Ti';
   const app = document.getElementById('inviteApp');
+  document.getElementById('recipientName').textContent = recipientName;
+  if(recipients[recipientKey]) document.title = `Invitación para ${recipientName} | Grado de Heberth`;
   const openBtn = document.getElementById('openBtn');
   const resetBtn = document.getElementById('resetBtn');
   const messageBtn = document.getElementById('messageBtn');
