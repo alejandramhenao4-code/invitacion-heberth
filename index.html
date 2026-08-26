@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Invitación especial a la celebración de grado de Heberth F. Martínez Velásquez, Magíster en Ciencia de Datos." />
+<meta name="theme-color" content="#7d5a2b" />
+<title>Invitación de grado de Heberth</title>
+<style>
+:root{
+  --gold:#b88935;
+  --gold-soft:#e9d7a3;
+  --gold-deep:#8b651d;
+  --paper:#fffaf1;
+  --paper-2:#f4e5cc;
+  --ink:#2f271e;
+  --muted:#6e6456;
+  --shadow:0 20px 45px rgba(56,39,16,.22);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:#1c1713}
+body{min-height:100vh;background:
+ radial-gradient(circle at 50% 8%, rgba(255,246,206,.55), transparent 18%),
+ radial-gradient(circle at 50% 30%, rgba(243,225,179,.28), transparent 28%),
+ linear-gradient(180deg,#b28745 0%, #7d5a2b 24%, #35281d 100%);
+ overflow:hidden;
+}
+.stage{position:relative; width:100%; min-height:100vh; overflow:hidden; isolation:isolate;}
+.glow{position:absolute; inset:0; background:
+ radial-gradient(circle at 15% 25%, rgba(255,255,255,.18), transparent 24%),
+ radial-gradient(circle at 80% 18%, rgba(255,233,166,.16), transparent 18%),
+ radial-gradient(circle at 70% 80%, rgba(255,236,187,.13), transparent 25%);
+ pointer-events:none;}
+.stars{position:absolute; inset:0; opacity:.45; pointer-events:none; background-image:radial-gradient(circle, rgba(255,245,200,.95) 1px, transparent 1.8px); background-size:52px 52px; mask-image:linear-gradient(180deg,#000 0 70%, transparent 100%)}
+.leaves{position:absolute; inset:0; pointer-events:none; opacity:.3}
+.leaf{position:absolute; width:180px; height:180px; border-radius:60% 0 60% 0; border:2px solid rgba(240,216,165,.22); transform:rotate(35deg)}
+.leaf.l1{left:-40px; top:20px}.leaf.l2{right:-50px; top:10px; transform:rotate(-35deg)}.leaf.l3{right:20px; bottom:45px; width:130px; height:130px}
+.castle{position:absolute; left:50%; top:48px; transform:translateX(-50%); width:min(70vw,500px); opacity:.13; pointer-events:none; filter:drop-shadow(0 6px 12px rgba(0,0,0,.15));}
+.header{position:absolute; top:18px; left:50%; transform:translateX(-50%); z-index:30; text-align:center; color:#f6e9c4; letter-spacing:.18em; font-size:12px; text-transform:uppercase; width:100%; pointer-events:none}
+.scene{position:relative; width:min(100%,920px); min-height:100vh; margin:0 auto;}
+.envelope-wrap{position:absolute; left:50%; bottom:50px; transform:translateX(-50%); width:min(88vw,650px); height:390px; perspective:1300px; z-index:6;}
+.envelope{position:absolute; inset:0}
+.env-back{position:absolute; inset:0; border-radius:20px 20px 28px 28px; background:linear-gradient(155deg,rgba(255,251,242,.98), rgba(236,217,182,.98)); border:1px solid rgba(190,145,55,.5); box-shadow:var(--shadow); overflow:hidden}
+.env-back::before,.env-back::after{content:""; position:absolute; bottom:0; width:56%; height:73%; background:linear-gradient(155deg,#faf0df,#e6ce9f); border-top:1px solid rgba(190,145,55,.28)}
+.env-back::before{left:0; clip-path:polygon(0 0,100% 100%,0 100%)}
+.env-back::after{right:0; clip-path:polygon(100% 0,100% 100%,0 100%)}
+.env-front-deco{position:absolute; inset:0; pointer-events:none; background:
+ linear-gradient(transparent 0 0),
+ radial-gradient(circle at 20% 85%, rgba(184,137,53,.08), transparent 20%),
+ radial-gradient(circle at 80% 85%, rgba(184,137,53,.08), transparent 20%);
+}
+.env-art-left,.env-art-right{position:absolute; bottom:28px; width:170px; opacity:.22}
+.env-art-left{left:18px}.env-art-right{right:18px; transform:scaleX(-1)}
+.flap{position:absolute; left:0; right:0; top:0; height:68%; transform-origin:50% 0%; transform:rotateX(0deg); transition:transform 1.05s cubic-bezier(.2,.8,.2,1); z-index:10; transform-style:preserve-3d}
+.flap-face{position:absolute; inset:0; clip-path:polygon(0 0,100% 0,50% 100%); background:linear-gradient(165deg,#fffaf1,#e9d3ab); border-top-left-radius:19px; border-top-right-radius:19px; backface-visibility:hidden}
+.flap-face::after{content:""; position:absolute; inset:30px 60px 55px; border:1px solid rgba(184,137,53,.22); clip-path:polygon(0 0,100% 0,50% 100%)}
+.open .flap{transform:rotateX(-176deg)}
+.seal{position:absolute; left:50%; top:136px; transform:translateX(-50%); width:82px; height:82px; border-radius:50%; z-index:12; display:grid; place-items:center; background:radial-gradient(circle at 35% 30%,#f0d584,#b27d23 58%,#754d15 100%); color:#fff4cd; border:3px double #fae8b5; box-shadow:0 10px 22px rgba(47,28,8,.25), inset 0 0 0 2px rgba(255,255,255,.2); font-family:"Snell Roundhand", "Segoe Script", cursive; font-size:36px; transition:all .35s ease}
+.open .seal{opacity:0; transform:translateX(-50%) scale(.3) rotate(15deg)}
+.card{position:absolute; left:50%; bottom:132px; transform:translateX(-50%) translateY(220px) scale(.95); width:min(82vw,540px); z-index:4; opacity:0; background:linear-gradient(180deg,#fffef9 0%, #fcf2e1 100%); border:1px solid rgba(184,137,53,.58); border-radius:18px; padding:30px 26px; text-align:center; box-shadow:0 18px 40px rgba(65,45,18,.16); transition:transform 1.15s cubic-bezier(.2,.8,.2,1), opacity .45s ease;}
+.card::before{content:""; position:absolute; inset:10px; border:1px solid rgba(184,137,53,.25); border-radius:12px; pointer-events:none}
+.open .card{transform:translateX(-50%) translateY(-190px) scale(1); opacity:1; z-index:9}
+.eyebrow{font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#a17629}
+.recipient{margin-top:10px; color:#665949; font-size:18px}
+.recipient strong{display:block; font-size:43px; color:#9e7428; font-weight:400; font-family:"Snell Roundhand","Segoe Script",cursive; margin-top:3px}
+.card h1{margin:8px auto 16px; max-width:420px; font-size:38px; line-height:1.06; font-weight:500; color:#644514}
+.rule{width:84px; height:1px; margin:15px auto; background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.grad-name{font-size:30px; line-height:1.18; color:#382c1e; margin-top:8px}
+.degree{font-size:18px; font-weight:700; color:#946a23; margin-top:6px}
+.details{margin-top:16px; font-size:15px; line-height:1.7; color:#50493d}
+.details strong{color:#8c6320}
+.quote{margin:18px auto 0; max-width:430px; font-size:15px; line-height:1.55; color:#685847; font-style:italic}
+.hand-zone{position:absolute; left:-10px; bottom:12px; width:min(38vw,360px); aspect-ratio:1122/1402; z-index:16; transform-origin:left bottom; transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.hand-button{position:absolute; inset:0; border:0; background:transparent; padding:0; cursor:pointer}
+.hand-button:focus-visible{outline:3px solid #fff1c7; outline-offset:4px; border-radius:18px}
+.hand-img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 8px 18px rgba(0,0,0,.2))}
+.open .hand-zone{transform:translate(36px,-28px) rotate(-7deg)}
+.wand-spark{position:absolute; right:18%; top:14%; width:16px; height:16px; border-radius:50%; background:#fff9d4; box-shadow:0 0 12px #fff8cf, 0 0 28px #f5cc61, 0 0 46px rgba(245,204,97,.8); opacity:.32; transition:all .25s ease}
+.open .wand-spark{opacity:1; transform:scale(1.7)}
+.magic-burst{position:absolute; right:14%; top:17%; font-size:24px; color:#ffe18f; opacity:0; pointer-events:none}
+.open .magic-burst{animation:burst 1.25s ease-in-out infinite alternate}
+@keyframes burst{0%{opacity:0; transform:translate(-8px,8px) scale(.5) rotate(0deg)}60%{opacity:1; transform:translate(0,0) scale(1.15) rotate(18deg)}100%{opacity:.3; transform:translate(10px,-10px) scale(.75) rotate(40deg)}}
+.flock{position:absolute; inset:0; z-index:15; opacity:0; transition:opacity .5s ease .5s; pointer-events:none; overflow:hidden}
+.open .flock{opacity:1}
+.owl-flight{position:absolute; width:88px; height:auto; opacity:0; filter:drop-shadow(0 8px 12px rgba(35,24,8,.18)); pointer-events:auto; cursor:pointer; touch-action:manipulation;}
+.open .owl-flight{opacity:1}
+.open .owl-flight.enchanted{animation:none; opacity:0; transform:scale(.2) rotate(160deg); transition:opacity .22s ease, transform .35s ease; pointer-events:none}
+.star-burst{position:absolute; z-index:18; width:1px; height:1px; pointer-events:none}
+.star-particle{position:absolute; left:0; top:0; color:#fff4b0; font-size:var(--star-size); text-shadow:0 0 7px #fff,0 0 16px #f5cc61; animation:starMagic 1.15s ease-out forwards}
+@keyframes starMagic{0%{opacity:0; transform:translate(-50%,-50%) scale(.2) rotate(0)}20%{opacity:1}100%{opacity:0; transform:translate(calc(-50% + var(--star-x)),calc(-50% + var(--star-y))) scale(1.25) rotate(150deg)}}
+/* trajectories */
+.owl1{top:10%; left:-20%; animation:flyRight 14s linear .1s infinite}
+.owl2{top:18%; left:-16%; width:72px; animation:flyRight 16s linear 2.1s infinite}
+.owl3{top:26%; left:-18%; width:94px; animation:flyRight 15s linear 4.6s infinite}
+.owl4{top:32%; right:-18%; width:78px; transform:scaleX(-1); animation:flyLeft 17s linear 1.4s infinite}
+.owl5{top:12%; right:-20%; width:100px; transform:scaleX(-1); animation:flyLeft 19s linear 5.2s infinite}
+.owl6{top:38%; left:-15%; width:70px; animation:flyRight 13s linear 7s infinite}
+.owl7{top:44%; right:-16%; width:86px; transform:scaleX(-1); animation:flyLeft 18s linear 3.5s infinite}
+.owl8{top:22%; left:-22%; width:62px; animation:flyRightHigh 12s linear 6s infinite}
+.owl9{top:14%; right:-22%; width:74px; transform:scaleX(-1); animation:flyLeftHigh 14s linear 8s infinite}
+.owl10{top:50%; left:-18%; width:66px; animation:flyRightLow 15s linear 9s infinite}
+@keyframes flyRight{0%{transform:translateX(0) translateY(20px) rotate(0deg)}50%{transform:translateX(55vw) translateY(-14px) rotate(2deg)}100%{transform:translateX(120vw) translateY(12px) rotate(-2deg)}}
+@keyframes flyLeft{0%{transform:scaleX(-1) translateX(0) translateY(8px)}50%{transform:scaleX(-1) translateX(-55vw) translateY(-16px)}100%{transform:scaleX(-1) translateX(-120vw) translateY(18px)}}
+@keyframes flyRightHigh{0%{transform:translateX(0) translateY(0)}50%{transform:translateX(58vw) translateY(-36px)}100%{transform:translateX(122vw) translateY(-8px)}}
+@keyframes flyLeftHigh{0%{transform:scaleX(-1) translateX(0) translateY(-4px)}50%{transform:scaleX(-1) translateX(-58vw) translateY(-42px)}100%{transform:scaleX(-1) translateX(-122vw) translateY(-10px)}}
+@keyframes flyRightLow{0%{transform:translateX(0) translateY(0)}50%{transform:translateX(54vw) translateY(12px)}100%{transform:translateX(118vw) translateY(-8px)}}
+.action-buttons{position:absolute; left:50%; top:120px; transform:translateX(-50%); z-index:20; width:min(95%,780px); display:flex; justify-content:space-between; pointer-events:none; opacity:0; transition:opacity .5s ease .7s}
+.open .action-buttons{opacity:1; pointer-events:auto}
+.owl-action{display:flex; flex-direction:column; align-items:center; gap:8px; background:transparent; border:0; cursor:pointer; color:#f7edd6; text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.owl-action:focus-visible{outline:3px solid #fff1c7; outline-offset:4px; border-radius:16px}
+.owl-action .halo{width:94px; height:94px; border-radius:50%; display:grid; place-items:center; background:radial-gradient(circle, rgba(255,239,189,.14), rgba(255,220,120,.04) 60%, transparent 72%); box-shadow:0 0 0 1px rgba(249,220,152,.45), 0 0 26px rgba(249,220,152,.25); overflow:hidden}
+.owl-action img{width:80px; height:80px; object-fit:contain}
+.owl-action span{font-size:13px; letter-spacing:.12em; text-transform:uppercase}
+.modal{position:absolute; left:50%; top:200px; transform:translateX(-50%) scale(.95); width:min(90vw,520px); z-index:25; background:rgba(255,252,246,.985); border:1px solid rgba(184,137,53,.38); border-radius:18px; padding:20px 18px 18px; text-align:center; box-shadow:0 18px 36px rgba(52,36,18,.18); opacity:0; pointer-events:none; transition:opacity .28s ease, transform .28s ease}
+.modal.show{opacity:1; pointer-events:auto; transform:translateX(-50%) scale(1)}
+.modal h3{margin:0 0 8px; font-size:22px; color:#704f18; font-weight:500}
+.modal p{margin:0; font-size:15px; line-height:1.55; color:#554a3c}
+.modal button{margin-top:14px; min-height:44px; border-radius:999px; border:1px solid rgba(184,137,53,.46); background:#fff; color:#6e4d18; padding:9px 18px; font-family:inherit; cursor:pointer}
+.modal button:focus-visible{outline:3px solid #fff1c7; outline-offset:2px}
+.status{position:absolute; left:50%; bottom:10px; transform:translateX(-50%); width:min(92vw,700px); text-align:center; color:#f6e9c4; z-index:21; font-size:13px; text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.reset-btn{position:absolute; right:16px; bottom:12px; z-index:22; min-height:40px; border-radius:999px; border:1px solid rgba(255,242,209,.45); background:rgba(255,250,239,.1); color:#fff5da; padding:8px 14px; font-family:inherit; font-size:12px; cursor:pointer; opacity:0; pointer-events:none; backdrop-filter: blur(4px); transition:opacity .3s ease}
+.open .reset-btn{opacity:1; pointer-events:auto}
+.reset-btn:focus-visible{outline:3px solid #fff1c7; outline-offset:2px}
+@media (max-width: 760px){
+  .castle{top:80px; width:85vw}
+  .header{top:12px}
+  .envelope-wrap{width:min(96vw,620px); height:340px; bottom:54px}
+  .seal{top:120px; width:70px; height:70px; font-size:30px}
+  .card{padding:18px 15px; width:min(88vw,520px)}
+  .eyebrow{font-size:10px}
+  .recipient{margin-top:5px; font-size:15px}
+  .recipient strong{font-size:31px; margin-top:0}
+  .card h1{font-size:26px; margin:4px auto 10px}
+  .rule{margin:9px auto}
+  .grad-name{font-size:21px; margin-top:4px}
+  .degree{font-size:14px; margin-top:3px}
+  .details{margin-top:9px; font-size:12px; line-height:1.5}
+  .quote{margin-top:9px; font-size:12px; line-height:1.4}
+  .open .card{transform:translateX(-50%) translateY(-158px) scale(1)}
+  .hand-zone{width:min(46vw,300px); left:-16px}
+  .open .hand-zone{transform:translate(22px,-18px) rotate(-7deg)}
+  .action-buttons{top:48px}
+  .owl-action .halo{width:68px;height:68px}
+  .owl-action img{width:58px;height:58px}
+  .owl-flight{width:60px!important}
+  .modal{top:160px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important; transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="stage" id="inviteApp">
+  <div class="glow"></div>
+  <div class="stars"></div>
+  <div class="leaves"><div class="leaf l1"></div><div class="leaf l2"></div><div class="leaf l3"></div></div>
+  <div class="header" id="headerText">Toca la mano esquelética para abrir el sobre</div>
+  <svg class="castle" viewBox="0 0 320 220" fill="none" aria-hidden="true"><path d="M22 195V131h38v64m8 0V91h41v104m10 0v-74h49v74m9 0V71h40v124m10 0v-55h35v55M79 91l12-29 12 29m84-16 15-34 15 34m29 65 14-22 14 22M37 131l17-24 17 24" stroke="#f3e5bc" stroke-width="2"/><path d="M11 195h297" stroke="#f3e5bc" stroke-width="2"/></svg>
+  <div class="scene">
+    <div class="action-buttons" aria-hidden="false">
+      <button class="owl-action" id="messageBtn" type="button" aria-label="Ver mensaje especial">
+        <div class="halo"><img src="assets/buho-dorado-hd.png" alt="Búho real" /></div>
+        <span>Mensaje</span>
+      </button>
+      <button class="owl-action" id="detailsBtn" type="button" aria-label="Ver detalles del evento">
+        <div class="halo"><img src="assets/buho-cafe-hd.png" alt="Búho real" /></div>
+        <span>Detalles</span>
+      </button>
+    </div>
+
+    <div class="flock" id="flock" aria-hidden="true">
+      <img class="owl-flight owl1" src="assets/buho-cafe-hd.png" alt="" />
+      <img class="owl-flight owl2" src="assets/buho-dorado-hd.png" alt="" />
+      <img class="owl-flight owl3" src="assets/buho-cafe-hd.png" alt="" />
+      <img class="owl-flight owl4" src="assets/buho-dorado-hd.png" alt="" />
+      <img class="owl-flight owl5" src="assets/buho-cafe-hd.png" alt="" />
+      <img class="owl-flight owl6" src="assets/buho-dorado-hd.png" alt="" />
+      <img class="owl-flight owl7" src="assets/buho-cafe-hd.png" alt="" />
+      <img class="owl-flight owl8" src="assets/buho-dorado-hd.png" alt="" />
+      <img class="owl-flight owl9" src="assets/buho-cafe-hd.png" alt="" />
+      <img class="owl-flight owl10" src="assets/buho-dorado-hd.png" alt="" />
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Invitación especial</div>
+      <div class="recipient">Para:<strong>Persona Número 1</strong></div>
+      <h1>Te invito a celebrar mi grado</h1>
+      <div class="rule"></div>
+      <div class="grad-name">Heberth F. Martínez Velásquez</div>
+      <div class="degree">Magíster en Ciencia de Datos</div>
+      <div class="details"><strong>Lugar:</strong> Bohío Restaurante<br><strong>Dirección:</strong> Av. 9 Nte #15N-40, Granada, Cali</div>
+      <div class="rule"></div>
+      <div class="quote">“Cada dato cuenta una historia; la mía habla de disciplina, perseverancia y sueños que, con trabajo, se convierten en realidad.”</div>
+    </div>
+
+    <div class="envelope-wrap" aria-hidden="true">
+      <div class="envelope">
+        <div class="env-back">
+          <div class="env-front-deco"></div>
+          <svg class="env-art-left" viewBox="0 0 120 110" fill="none"><path d="M16 94c18-18 28-38 32-62 14 18 27 37 56 55M12 79c22-7 39-15 59-40m-14 48c18-6 31-14 44-24" stroke="#9d742c" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <svg class="env-art-right" viewBox="0 0 120 110" fill="none"><path d="M16 94c18-18 28-38 32-62 14 18 27 37 56 55M12 79c22-7 39-15 59-40m-14 48c18-6 31-14 44-24" stroke="#9d742c" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="flap"><div class="flap-face"></div></div>
+        <div class="seal">H</div>
+      </div>
+    </div>
+
+    <div class="hand-zone">
+      <button class="hand-button" id="openBtn" type="button" aria-label="Abrir invitación con la mano esquelética y la varita">
+        <img class="hand-img" src="assets/mano-varita-hd.png" alt="Mano esquelética sosteniendo una varita" />
+        <div class="wand-spark"></div>
+        <div class="magic-burst">✦ ✧</div>
+      </button>
+    </div>
+
+    <div class="modal" id="modal" role="dialog" aria-modal="false" aria-labelledby="modalTitle">
+      <h3 id="modalTitle"></h3>
+      <p id="modalText"></p>
+      <button type="button" id="closeModal">Cerrar</button>
+    </div>
+
+    <button class="reset-btn" id="resetBtn" type="button">Cerrar sobre</button>
+    <div class="status" id="statusText">El sobre está sellado. Toca la mano para abrirlo.</div>
+  </div>
+</div>
+<script>
+(() => {
+  const app = document.getElementById('inviteApp');
+  const openBtn = document.getElementById('openBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const messageBtn = document.getElementById('messageBtn');
+  const detailsBtn = document.getElementById('detailsBtn');
+  const modal = document.getElementById('modal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalText = document.getElementById('modalText');
+  const closeModal = document.getElementById('closeModal');
+  const statusText = document.getElementById('statusText');
+  const headerText = document.getElementById('headerText');
+  const flock = document.getElementById('flock');
+  let lastTrigger = null;
+
+  function turnOwlIntoStars(owl){
+    if(owl.classList.contains('enchanted') || !app.classList.contains('open')) return;
+
+    const owlRect = owl.getBoundingClientRect();
+    const flockRect = flock.getBoundingClientRect();
+    const burst = document.createElement('span');
+    burst.className = 'star-burst';
+    burst.style.left = `${owlRect.left - flockRect.left + owlRect.width / 2}px`;
+    burst.style.top = `${owlRect.top - flockRect.top + owlRect.height / 2}px`;
+
+    for(let index = 0; index < 9; index += 1){
+      const star = document.createElement('span');
+      const angle = (Math.PI * 2 * index) / 9;
+      const distance = 36 + (index % 3) * 16;
+      star.className = 'star-particle';
+      star.textContent = index % 2 ? '✧' : '✦';
+      star.style.setProperty('--star-x', `${Math.cos(angle) * distance}px`);
+      star.style.setProperty('--star-y', `${Math.sin(angle) * distance}px`);
+      star.style.setProperty('--star-size', `${16 + (index % 3) * 5}px`);
+      burst.appendChild(star);
+    }
+
+    flock.appendChild(burst);
+    owl.classList.add('enchanted');
+    statusText.textContent = '¡El búho se transformó en estrellas!';
+    window.setTimeout(() => burst.remove(), 1200);
+    window.setTimeout(() => {
+      owl.style.animation = 'none';
+      owl.classList.remove('enchanted');
+      void owl.offsetWidth;
+      owl.style.animation = '';
+    }, 2200);
+  }
+
+  function openInvite(){
+    app.classList.add('open');
+    statusText.textContent = 'La invitación se abrió y los búhos han comenzado a volar.';
+    headerText.textContent = 'Toca “Mensaje” o “Detalles”';
+  }
+
+  function closeInvite(){
+    app.classList.remove('open');
+    modal.classList.remove('show');
+    flock.querySelectorAll('.star-burst').forEach((burst) => burst.remove());
+    flock.querySelectorAll('.owl-flight').forEach((owl) => owl.classList.remove('enchanted'));
+    statusText.textContent = 'El sobre está sellado. Toca la mano para abrirlo.';
+    headerText.textContent = 'Toca la mano esquelética para abrir el sobre';
+    openBtn.focus();
+  }
+
+  function showModal(title, text, trigger){
+    if(!app.classList.contains('open')) openInvite();
+    lastTrigger = trigger;
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modal.classList.add('show');
+    closeModal.focus();
+  }
+
+  function hideModal(){
+    modal.classList.remove('show');
+    if(lastTrigger) lastTrigger.focus();
+  }
+
+  openBtn.addEventListener('click', openInvite);
+  resetBtn.addEventListener('click', closeInvite);
+  flock.querySelectorAll('.owl-flight').forEach((owl, index) => {
+    owl.tabIndex = 0;
+    owl.setAttribute('role', 'button');
+    owl.setAttribute('aria-label', `Convertir búho ${index + 1} en estrellas`);
+  });
+  flock.addEventListener('click', (event) => {
+    const owl = event.target.closest('.owl-flight');
+    if(owl) turnOwlIntoStars(owl);
+  });
+  flock.addEventListener('keydown', (event) => {
+    const owl = event.target.closest('.owl-flight');
+    if(owl && (event.key === 'Enter' || event.key === ' ')){
+      event.preventDefault();
+      turnOwlIntoStars(owl);
+    }
+  });
+  messageBtn.addEventListener('click', () => showModal('Un mensaje para ti', 'Será un honor contar con tu presencia en esta celebración tan especial, fruto de disciplina, perseverancia y sueños convertidos en realidad.', messageBtn));
+  detailsBtn.addEventListener('click', () => showModal('Detalles de la celebración', 'Bohío Restaurante · Av. 9 Nte #15N-40, Granada, Cali. Celebración de grado de Heberth F. Martínez Velásquez, Magíster en Ciencia de Datos.', detailsBtn));
+  closeModal.addEventListener('click', hideModal);
+  modal.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideModal(); });
+})();
+</script>
+</body>
+</html>
