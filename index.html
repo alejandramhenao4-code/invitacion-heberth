@@ -104,13 +104,15 @@ body{min-height:100vh;background:
 @keyframes flyRightHigh{0%{transform:translateX(0) translateY(0)}50%{transform:translateX(58vw) translateY(-36px)}100%{transform:translateX(122vw) translateY(-8px)}}
 @keyframes flyLeftHigh{0%{transform:scaleX(-1) translateX(0) translateY(-4px)}50%{transform:scaleX(-1) translateX(-58vw) translateY(-42px)}100%{transform:scaleX(-1) translateX(-122vw) translateY(-10px)}}
 @keyframes flyRightLow{0%{transform:translateX(0) translateY(0)}50%{transform:translateX(54vw) translateY(12px)}100%{transform:translateX(118vw) translateY(-8px)}}
-.action-buttons{position:absolute; left:50%; top:120px; transform:translateX(-50%); z-index:20; width:min(95%,780px); display:flex; justify-content:space-between; pointer-events:none; opacity:0; transition:opacity .5s ease .7s}
+.action-buttons{position:absolute; right:24px; bottom:64px; z-index:20; width:min(38vw,340px); display:flex; justify-content:space-around; align-items:flex-end; pointer-events:none; opacity:0; transition:opacity .5s ease .7s}
+.action-buttons::after{content:""; position:absolute; left:2%; right:2%; bottom:28px; height:8px; z-index:-1; border-radius:50%; background:linear-gradient(180deg,#8c6333,#4d321a); box-shadow:0 4px 8px rgba(28,18,8,.35); transform:rotate(-1deg)}
 .open .action-buttons{opacity:1; pointer-events:auto}
-.owl-action{display:flex; flex-direction:column; align-items:center; gap:8px; background:transparent; border:0; cursor:pointer; color:#f7edd6; text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.owl-action{display:flex; flex-direction:column; align-items:center; gap:2px; background:transparent; border:0; cursor:pointer; color:#f7edd6; text-shadow:0 2px 8px rgba(0,0,0,.45)}
 .owl-action:focus-visible{outline:3px solid #fff1c7; outline-offset:4px; border-radius:16px}
-.owl-action .halo{width:94px; height:94px; border-radius:50%; display:grid; place-items:center; background:radial-gradient(circle, rgba(255,239,189,.14), rgba(255,220,120,.04) 60%, transparent 72%); box-shadow:0 0 0 1px rgba(249,220,152,.45), 0 0 26px rgba(249,220,152,.25); overflow:hidden}
-.owl-action img{width:80px; height:80px; object-fit:contain}
-.owl-action span{font-size:13px; letter-spacing:.12em; text-transform:uppercase}
+.owl-action .halo{width:94px; height:104px; display:grid; place-items:end center; overflow:hidden}
+.owl-action img{width:82px; height:102px; object-fit:contain; filter:drop-shadow(0 7px 8px rgba(24,15,7,.4)); transform-origin:center bottom; transition:transform .2s ease}
+.owl-action:hover img,.owl-action:focus-visible img{transform:translateY(-3px)}
+.owl-action span{min-width:76px; padding:4px 8px; border:1px solid rgba(249,220,152,.42); border-radius:4px; background:rgba(39,27,18,.72); font-size:11px; letter-spacing:.12em; text-transform:uppercase}
 .modal{position:absolute; left:50%; top:200px; transform:translateX(-50%) scale(.95); width:min(90vw,520px); z-index:25; background:rgba(255,252,246,.985); border:1px solid rgba(184,137,53,.38); border-radius:18px; padding:20px 18px 18px; text-align:center; box-shadow:0 18px 36px rgba(52,36,18,.18); opacity:0; pointer-events:none; transition:opacity .28s ease, transform .28s ease}
 .modal.show{opacity:1; pointer-events:auto; transform:translateX(-50%) scale(1)}
 .modal h3{margin:0 0 8px; font-size:22px; color:#704f18; font-weight:500}
@@ -139,9 +141,11 @@ body{min-height:100vh;background:
   .open .card{transform:translateX(-50%) translateY(-158px) scale(1)}
   .hand-zone{width:min(46vw,300px); left:-16px}
   .open .hand-zone{transform:translate(22px,-18px) rotate(-7deg)}
-  .action-buttons{top:48px}
-  .owl-action .halo{width:68px;height:68px}
-  .owl-action img{width:58px;height:58px}
+  .action-buttons{right:8px; bottom:58px; width:190px}
+  .action-buttons::after{bottom:24px}
+  .owl-action .halo{width:76px;height:88px}
+  .owl-action img{width:66px;height:86px}
+  .owl-action span{min-width:72px; font-size:10px}
   .owl-flight{width:60px!important}
   .modal{top:160px}
 }
