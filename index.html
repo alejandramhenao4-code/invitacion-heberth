@@ -86,8 +86,10 @@ body{min-height:100vh;background:
 .open .owl-flight{opacity:1}
 .open .owl-flight.enchanted{animation:none; opacity:0; transform:scale(.2) rotate(160deg); transition:opacity .22s ease, transform .35s ease; pointer-events:none}
 .star-burst{position:absolute; z-index:18; width:1px; height:1px; pointer-events:none}
-.star-particle{position:absolute; left:0; top:0; color:#fff4b0; font-size:var(--star-size); text-shadow:0 0 7px #fff,0 0 16px #f5cc61; animation:starMagic 1.15s ease-out forwards}
-@keyframes starMagic{0%{opacity:0; transform:translate(-50%,-50%) scale(.2) rotate(0)}20%{opacity:1}100%{opacity:0; transform:translate(calc(-50% + var(--star-x)),calc(-50% + var(--star-y))) scale(1.25) rotate(150deg)}}
+.star-burst::before{content:""; position:absolute; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 0 16px 7px #ffe974,0 0 34px 15px rgba(91,226,255,.8),0 0 52px 22px rgba(255,96,190,.55); animation:magicFlash .62s ease-out forwards; transform:translate(-50%,-50%)}
+.star-particle{position:absolute; left:0; top:0; color:var(--star-color); font-size:var(--star-size); text-shadow:0 0 5px #fff,0 0 13px var(--star-color),0 0 25px var(--star-glow); animation:starMagic 1.35s cubic-bezier(.12,.7,.18,1) forwards}
+@keyframes magicFlash{0%{opacity:0; transform:translate(-50%,-50%) scale(.15)}35%{opacity:1}100%{opacity:0; transform:translate(-50%,-50%) scale(3.2)}}
+@keyframes starMagic{0%{opacity:0; transform:translate(-50%,-50%) scale(.15) rotate(0)}15%{opacity:1}65%{opacity:1}100%{opacity:0; transform:translate(calc(-50% + var(--star-x)),calc(-50% + var(--star-y))) scale(1.45) rotate(220deg)}}
 /* trajectories */
 .owl1{top:10%; left:-20%; animation:flyRight 14s linear .1s infinite}
 .owl2{top:18%; left:-16%; width:72px; animation:flyRight 16s linear 2.1s infinite}
@@ -193,7 +195,7 @@ body{min-height:100vh;background:
       <div class="rule"></div>
       <div class="grad-name">Heberth F. Martínez Velásquez</div>
       <div class="degree">Magíster en Ciencia de Datos</div>
-      <div class="details"><strong>Lugar:</strong> Bohío Restaurante<br><strong>Dirección:</strong> Av. 9 Nte #15N-40, Granada, Cali</div>
+      <div class="details"><strong>Lugar:</strong> Bohío Restaurante<br><strong>Dirección:</strong> Av. 9 Nte #15N-40, Granada, Cali<br><strong>Hora:</strong> 8:45 p. m.</div>
       <div class="rule"></div>
       <div class="quote">“Cada dato cuenta una historia; la mía habla de disciplina, perseverancia y sueños que, con trabajo, se convierten en realidad.”</div>
     </div>
@@ -274,22 +276,33 @@ body{min-height:100vh;background:
     burst.style.left = `${owlRect.left - flockRect.left + owlRect.width / 2}px`;
     burst.style.top = `${owlRect.top - flockRect.top + owlRect.height / 2}px`;
 
-    for(let index = 0; index < 9; index += 1){
+    const starColors = [
+      ['#ffe66d', '#ffb703'],
+      ['#6ef3ff', '#00b4d8'],
+      ['#ff82cf', '#ff3d9a'],
+      ['#b7ff6a', '#55d62c'],
+      ['#ffffff', '#bde0fe']
+    ];
+
+    for(let index = 0; index < 14; index += 1){
       const star = document.createElement('span');
-      const angle = (Math.PI * 2 * index) / 9;
-      const distance = 36 + (index % 3) * 16;
+      const angle = (Math.PI * 2 * index) / 14;
+      const distance = 44 + (index % 4) * 15;
+      const [color, glow] = starColors[index % starColors.length];
       star.className = 'star-particle';
       star.textContent = index % 2 ? '✧' : '✦';
       star.style.setProperty('--star-x', `${Math.cos(angle) * distance}px`);
       star.style.setProperty('--star-y', `${Math.sin(angle) * distance}px`);
-      star.style.setProperty('--star-size', `${16 + (index % 3) * 5}px`);
+      star.style.setProperty('--star-size', `${17 + (index % 4) * 5}px`);
+      star.style.setProperty('--star-color', color);
+      star.style.setProperty('--star-glow', glow);
       burst.appendChild(star);
     }
 
     flock.appendChild(burst);
     owl.classList.add('enchanted');
     statusText.textContent = '¡El búho se transformó en estrellas!';
-    window.setTimeout(() => burst.remove(), 1200);
+    window.setTimeout(() => burst.remove(), 1400);
     window.setTimeout(() => {
       owl.style.animation = 'none';
       owl.classList.remove('enchanted');
@@ -347,7 +360,7 @@ body{min-height:100vh;background:
     }
   });
   messageBtn.addEventListener('click', () => showModal('Un mensaje para ti', 'Será un honor contar con tu presencia en esta celebración tan especial, fruto de disciplina, perseverancia y sueños convertidos en realidad.', messageBtn));
-  detailsBtn.addEventListener('click', () => showModal('Detalles de la celebración', 'Bohío Restaurante · Av. 9 Nte #15N-40, Granada, Cali. Celebración de grado de Heberth F. Martínez Velásquez, Magíster en Ciencia de Datos.', detailsBtn));
+  detailsBtn.addEventListener('click', () => showModal('Detalles de la celebración', 'Bohío Restaurante · Av. 9 Nte #15N-40, Granada, Cali · Hora: 8:45 p. m. Celebración de grado de Heberth F. Martínez Velásquez, Magíster en Ciencia de Datos.', detailsBtn));
   closeModal.addEventListener('click', hideModal);
   modal.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideModal(); });
 })();
